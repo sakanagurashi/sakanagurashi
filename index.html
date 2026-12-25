@@ -231,7 +231,7 @@
             <span class="text-[#F4F1EA]/65">OPEN 13:00 / START 13:30</span>
           </div>
           <a href="#live" class="underline underline-offset-4 text-[#F4F1EA]/85 hover:text-white whitespace-nowrap font-bold">
-            詳細・取り置きメモ →
+            詳細・取り置き予約 →
           </a>
         </div>
       </div>
@@ -621,46 +621,72 @@
     </div>
   </div>
 
-  <!-- Ticket Reservation Modal -->
+  <!-- Ticket Reservation Modal (Formspree) -->
   <div id="reserve-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102030]/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="reserve-modal-title">
-    <div class="modal-panel w-full max-w-md bg-[#F4F1EA] border-2 border-[#11161D] shadow-2xl p-6 sm:p-7 relative">
+    <div class="modal-panel w-full max-w-md max-h-[90vh] overflow-y-auto bg-[#F4F1EA] border-2 border-[#11161D] shadow-2xl p-6 sm:p-7 relative">
       <button type="button" id="reserve-modal-close" aria-label="閉じる" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center border border-[#11161D] hover:bg-[#11161D] hover:text-[#F4F1EA] transition-colors text-lg leading-none">
         ×
       </button>
       <p class="text-[10px] font-black tracking-[0.2em] text-[#3B82A6] mb-1">TICKET RESERVATION</p>
-      <h3 id="reserve-modal-title" class="text-xl font-black mb-1">取り置きメモ作成</h3>
+      <h3 id="reserve-modal-title" class="text-xl font-black mb-1">取り置き予約</h3>
       <p id="reserve-show-info" class="text-xs text-[#11161D]/75 mb-5"></p>
 
-      <form id="reserve-form" class="space-y-4">
+      <form id="reserve-form" action="https://formspree.io/f/mvkrdkvd" method="POST" class="space-y-3.5">
+        <input type="hidden" id="reserve-show-input" name="公演" value="" />
+        <input type="hidden" id="reserve-subject-input" name="_subject" value="" />
+
         <div>
-          <label for="reserve-name" class="block text-xs font-bold mb-1">お名前（カタカナ／ニックネーム可）</label>
-          <input id="reserve-name" type="text" required placeholder="例：サカナ タロウ" class="w-full px-3 py-2.5 text-sm border-[1.5px] border-[#11161D] bg-white focus:outline-none focus:ring-2 focus:ring-[#3B82A6]" />
+          <label for="reserve-name" class="block text-xs font-bold mb-1">お名前（カタカナ・ニックネーム可）<span class="text-[#B83A3A] ml-0.5">*</span></label>
+          <input id="reserve-name" name="お名前" type="text" required placeholder="例：サカナ タロウ" class="w-full px-3 py-2.5 text-sm border-[1.5px] border-[#11161D] bg-white focus:outline-none focus:ring-2 focus:ring-[#3B82A6]" />
         </div>
+
         <div>
-          <label for="reserve-count" class="block text-xs font-bold mb-1">枚数</label>
-          <select id="reserve-count" class="w-full px-3 py-2.5 text-sm border-[1.5px] border-[#11161D] bg-white focus:outline-none focus:ring-2 focus:ring-[#3B82A6]">
-            <option value="1">1枚</option>
-            <option value="2">2枚</option>
-            <option value="3">3枚</option>
-            <option value="4">4枚</option>
+          <label for="reserve-count" class="block text-xs font-bold mb-1">枚数<span class="text-[#B83A3A] ml-0.5">*</span></label>
+          <select id="reserve-count" name="枚数" class="w-full px-3 py-2.5 text-sm border-[1.5px] border-[#11161D] bg-white focus:outline-none focus:ring-2 focus:ring-[#3B82A6]">
+            <option value="1枚">1枚</option>
+            <option value="2枚">2枚</option>
+            <option value="3枚">3枚</option>
+            <option value="4枚">4枚</option>
+            <option value="5枚">5枚</option>
           </select>
         </div>
+
         <div>
-          <label class="block text-xs font-bold mb-1">生成されるメッセージ</label>
-          <textarea id="reserve-preview" readonly rows="4" class="w-full px-3 py-2 text-xs font-mono border-[1.5px] border-[#11161D]/40 bg-[#E8E3D7] focus:outline-none"></textarea>
+          <label for="reserve-email" class="block text-xs font-bold mb-1">メールアドレス（任意）</label>
+          <input id="reserve-email" name="email" type="email" placeholder="example@gmail.com" class="w-full px-3 py-2.5 text-sm border-[1.5px] border-[#11161D] bg-white focus:outline-none focus:ring-2 focus:ring-[#3B82A6]" />
         </div>
-        <div class="flex gap-2">
-          <button type="submit" class="btn-primary flex-1 py-2.5 text-xs font-black tracking-[0.12em]">
-            文面をコピーする
-          </button>
-          <a href="https://x.com/sakanagurashi" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 border-[1.5px] border-[#11161D] text-xs font-bold hover:bg-[#11161D] hover:text-[#F4F1EA] transition-colors">
-            Xを開く
-          </a>
+
+        <div>
+          <label for="reserve-note" class="block text-xs font-bold mb-1">メモ・備考（任意）</label>
+          <textarea id="reserve-note" name="備考" rows="2" placeholder="遅れて入ります、などあれば" class="w-full px-3 py-2 text-sm border-[1.5px] border-[#11161D] bg-white focus:outline-none focus:ring-2 focus:ring-[#3B82A6]"></textarea>
         </div>
+
+        <p id="reserve-error" class="hidden text-xs font-bold text-[#B83A3A] bg-[#B83A3A]/10 border border-[#B83A3A]/40 p-2.5"></p>
+
+        <button id="reserve-submit-btn" type="submit" class="btn-primary w-full py-3 text-xs font-black tracking-[0.14em]">
+          予約を送信する
+        </button>
+
+        <p class="text-[11px] text-[#11161D]/60 leading-relaxed pt-1">
+          送信内容はそのままバンドに届きます。当日は受付で「サカナグラシで取り置きの〇〇です」とお伝えください。<br />
+          うまく送れない場合は <a href="https://x.com/sakanagurashi" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[#193149]">X（@sakanagurashi）のDM</a> でも受け付けています。
+        </p>
       </form>
-      <p class="mt-3 text-[11px] text-[#11161D]/60">
-        コピーした文面を X（@sakanagurashi）のDM またはメール（36.8band@gmail.com）で送信してください。
-      </p>
+
+      <!-- Success View -->
+      <div id="reserve-success" class="hidden space-y-4">
+        <div class="border-[1.5px] border-[#193149] bg-white p-4">
+          <p class="text-xs font-black tracking-[0.14em] text-[#3B82A6] mb-1">RESERVED</p>
+          <p class="text-base font-black mb-2">取り置き予約を受け付けました！</p>
+          <p id="reserve-success-summary" class="text-xs text-[#11161D]/80 leading-relaxed whitespace-pre-line"></p>
+        </div>
+        <p class="text-xs text-[#11161D]/75 leading-relaxed">
+          当日は受付で「サカナグラシで取り置きの〇〇です」とお伝えください。ライブハウスで待ってます！
+        </p>
+        <button type="button" id="reserve-done-btn" class="btn-primary w-full py-2.5 text-xs font-black tracking-[0.12em]">
+          閉じる
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1166,7 +1192,7 @@ Where is my mind?
                   詳細
                 </button>
                 <button type="button" data-reserve="${item.id}" class="btn-primary px-4 py-2 text-xs font-black tracking-[0.08em]">
-                  取り置きメモ
+                  取り置き予約
                 </button>
               </div>
             </div>
@@ -1330,20 +1356,21 @@ Where is my mind?
       document.getElementById("song-modal").classList.remove("open");
     }
 
-    function updateReservePreview() {
-      if (!currentReserveLive) return;
-      const name = document.getElementById("reserve-name").value.trim() || "（お名前）";
-      const count = document.getElementById("reserve-count").value;
-      const text = `【サカナグラシ 取り置き希望】\n公演：${currentReserveLive.date} ${currentReserveLive.venue}「${currentReserveLive.title}」\nお名前：${name}\n枚数：${count}枚`;
-      document.getElementById("reserve-preview").value = text;
-    }
-
     function openReserveModal(live) {
       currentReserveLive = live;
-      document.getElementById("reserve-show-info").textContent = `${live.date} (${live.day}) ${live.venue} — ${live.title}`;
-      document.getElementById("reserve-name").value = "";
-      document.getElementById("reserve-count").value = "1";
-      updateReservePreview();
+      const showLabel = `${live.date} (${live.day}) ${live.venue}「${live.title}」`;
+      document.getElementById("reserve-show-info").textContent = showLabel;
+      document.getElementById("reserve-show-input").value = showLabel;
+      document.getElementById("reserve-subject-input").value = `【取り置き予約】${live.date} ${live.venue}`;
+      document.getElementById("reserve-form").reset();
+      document.getElementById("reserve-show-input").value = showLabel;
+      document.getElementById("reserve-subject-input").value = `【取り置き予約】${live.date} ${live.venue}`;
+      document.getElementById("reserve-form").classList.remove("hidden");
+      document.getElementById("reserve-success").classList.add("hidden");
+      document.getElementById("reserve-error").classList.add("hidden");
+      const btn = document.getElementById("reserve-submit-btn");
+      btn.disabled = false;
+      btn.textContent = "予約を送信する";
       document.getElementById("reserve-modal").classList.add("open");
     }
 
@@ -1414,12 +1441,45 @@ Where is my mind?
         if (e.target.id === "reserve-modal") closeReserveModal();
       });
 
-      document.getElementById("reserve-name").addEventListener("input", updateReservePreview);
-      document.getElementById("reserve-count").addEventListener("change", updateReservePreview);
-      document.getElementById("reserve-form").addEventListener("submit", (e) => {
+      document.getElementById("reserve-done-btn").addEventListener("click", closeReserveModal);
+
+      document.getElementById("reserve-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const text = document.getElementById("reserve-preview").value;
-        copyText(text, "取り置き文面をコピーしました");
+        const form = e.target;
+        const btn = document.getElementById("reserve-submit-btn");
+        const errBox = document.getElementById("reserve-error");
+        errBox.classList.add("hidden");
+        btn.disabled = true;
+        btn.textContent = "送信中...";
+
+        try {
+          const res = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { Accept: "application/json" }
+          });
+
+          if (res.ok) {
+            const nameVal = document.getElementById("reserve-name").value.trim();
+            const countVal = document.getElementById("reserve-count").value;
+            const showVal = document.getElementById("reserve-show-input").value;
+            document.getElementById("reserve-success-summary").textContent =
+              `公演：${showVal}\nお名前：${nameVal}\n枚数：${countVal}`;
+            form.classList.add("hidden");
+            document.getElementById("reserve-success").classList.remove("hidden");
+            showToast("取り置き予約を送信しました");
+          } else {
+            errBox.textContent = "送信に失敗しました。時間をおくか、X（@sakanagurashi）のDMでご連絡ください。";
+            errBox.classList.remove("hidden");
+            btn.disabled = false;
+            btn.textContent = "予約を送信する";
+          }
+        } catch (err) {
+          errBox.textContent = "通信エラーが発生しました。X（@sakanagurashi）のDMでも受け付けています。";
+          errBox.classList.remove("hidden");
+          btn.disabled = false;
+          btn.textContent = "予約を送信する";
+        }
       });
 
       document.getElementById("flyer-modal-close").addEventListener("click", closeFlyerModal);
