@@ -620,7 +620,17 @@
           </div>
         </div>
 
-        <div class="perforated-dark pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#11161D]/60">
+        <!-- Retro Access Counter (subtle zine footer touch) -->
+        <div class="perforated-dark pt-6 pb-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-[11px] text-[#11161D]/70">
+            <span class="font-bold tracking-[0.12em] text-[#193149]">VISITOR</span>
+            <span id="access-counter" class="font-mono text-xs font-black tracking-[0.22em] px-2.5 py-1 bg-[#193149] text-[#F4F1EA] border border-[#11161D] select-all">------</span>
+            <span>キリ番踏んだら <a id="kiriban-link" href="https://x.com/intent/tweet?text=%E3%82%B5%E3%82%AB%E3%83%8A%E3%82%B0%E3%83%A9%E3%82%B7%E3%81%AE%E3%82%B5%E3%82%A4%E3%83%88%E3%81%A7%E3%82%AD%E3%83%AA%E7%95%AA%E8%B8%8F%E3%82%93%E3%81%A0%E3%82%88%20%40sakanagurashi%0Ahttps%3A%2F%2Fsakanagurashi.github.io%2Fsakanagurashi%2F" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 font-bold text-[#193149] hover:text-[#3B82A6]">X（@sakanagurashi）で教えてね</a></span>
+          </div>
+          <span id="kiriban-badge" class="hidden px-2.5 py-0.5 bg-[#D97724] text-white text-[10px] font-black tracking-[0.1em]">★ キリ番おめでとう！</span>
+        </div>
+
+        <div class="perforated-dark pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#11161D]/60">
           <div class="flex items-center gap-2 font-bold tracking-[0.1em]">
             <span>© 2026 サカナグラシ / SAKANAGURASHI</span>
           </div>
@@ -1523,6 +1533,48 @@ Where is my mind?
         const tpl = `【サカナグラシ 正規ドラマー応募・問い合わせ】\nお名前：\n年齢／活動拠点：\nドラム歴・好きなバンド：\n音源・演奏動画URL（あれば）：\n一言：`;
         copyText(tpl, "応募テンプレートをコピーしました");
       });
+
+      // Retro access counter (Abacus API)
+      (async () => {
+        const counterEl = document.getElementById("access-counter");
+        const kiribanBadge = document.getElementById("kiriban-badge");
+        const kiribanLink = document.getElementById("kiriban-link");
+        if (!counterEl) return;
+
+        let alreadyCounted = false;
+        try {
+          alreadyCounted = sessionStorage.getItem("sakanagurashi_counted") === "1";
+        } catch (e) {}
+
+        const endpoint = alreadyCounted
+          ? "https://abacus.jasoncameron.dev/get/sakanagurashi.github.io/visits"
+          : "https://abacus.jasoncameron.dev/hit/sakanagurashi.github.io/visits";
+
+        try {
+          const res = await fetch(endpoint);
+          if (!res.ok) throw new Error("counter error");
+          const data = await res.json();
+          if (typeof data.value === "number") {
+            const num = data.value;
+            const padded = String(num).padStart(6, "0");
+            counterEl.textContent = padded;
+            try { sessionStorage.setItem("sakanagurashi_counted", "1"); } catch (e) {}
+
+            // Update X intent URL with the exact visitor number
+            const tweetText = `サカナグラシのサイトで ${num} 番目を踏んだよ @sakanagurashi\nhttps://sakanagurashi.github.io/sakanagurashi/`;
+            kiribanLink.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(tweetText);
+
+            // Detect fun kiriban numbers (100, 200, ..., 777, 1111, etc.)
+            const isRound = num >= 100 && num % 100 === 0;
+            const isZorome = num >= 111 && /^(\d)\1+$/.test(String(num));
+            if (isRound || isZorome || num === 50 || num === 77) {
+              kiribanBadge.classList.remove("hidden");
+            }
+          }
+        } catch (e) {
+          counterEl.textContent = "------";
+        }
+      })();
     });
   </script>
 </body>
