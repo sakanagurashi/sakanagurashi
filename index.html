@@ -311,6 +311,18 @@
               短い曲をまとめました。
             </p>
 
+            <div class="perforated-light pt-5 pb-5 mb-1">
+              <h4 class="text-xs font-black tracking-[0.2em] text-[#F4F1EA]/65 mb-3">PLANNED TRACKS（収録予定）</h4>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <a href="https://www.youtube.com/watch?v=LtDeH9ELoOs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#B83A3A]/90 text-[#F4F1EA] font-bold hover:bg-[#B83A3A] transition-colors">
+                  トワイライト <span class="text-[10px] font-mono opacity-85">MV ↗</span>
+                </a>
+                <span class="px-3 py-1.5 border border-[#F4F1EA]/30 text-[#F4F1EA]/90 font-bold">今日もどこかで</span>
+                <span class="px-3 py-1.5 border border-[#F4F1EA]/30 text-[#F4F1EA]/90 font-bold">元気で</span>
+                <span class="text-[#F4F1EA]/55 font-mono text-[11px] pl-1">and more...</span>
+              </div>
+            </div>
+
             <div class="perforated-light pt-6">
               <h4 class="text-xs font-black tracking-[0.2em] text-[#F4F1EA]/65 mb-4">SCHEDULE</h4>
               <ol class="space-y-3 text-sm">
@@ -324,13 +336,69 @@
                 </li>
                 <li class="flex items-start gap-4">
                   <span class="font-mono text-xs font-bold text-[#7FB8D6] w-24 shrink-0 pt-0.5">2027.02</span>
-                  <span class="text-[#F4F1EA]/90">レコーディング（新曲 ＋「元気で」）</span>
+                  <span class="text-[#F4F1EA]/90">レコーディング（「トワイライト」「今日もどこかで」「元気で」ほか）</span>
                 </li>
                 <li class="flex items-start gap-4">
                   <span class="font-mono text-xs font-bold text-[#F4F1EA] w-24 shrink-0 pt-0.5">2027 SPRING</span>
                   <span class="font-bold text-white">『Short! Short! Short!』リリース &amp; レコ発イベント予定</span>
                 </li>
               </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pickup MV: トワイライト -->
+        <div class="perforated-light pt-10 mb-12">
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+            <div>
+              <p class="text-[10px] font-black tracking-[0.22em] text-[#7FB8D6] mb-1">PICKUP MUSIC VIDEO</p>
+              <h4 class="text-xl sm:text-2xl font-black tracking-[0.04em]">トワイライト</h4>
+            </div>
+            <span class="text-[11px] font-bold tracking-[0.1em] px-2.5 py-1 border border-[#F4F1EA]/30 text-[#F4F1EA]/85">
+              『Short! Short! Short!』収録予定
+            </span>
+          </div>
+          <div class="grid md:grid-cols-12 gap-6 items-center border border-[#F4F1EA]/25 bg-[#102030]/75 p-4 sm:p-5">
+            <div class="md:col-span-8">
+              <div id="pickup-mv-player" class="relative w-full aspect-video border border-[#F4F1EA]/20 bg-black overflow-hidden">
+                <button
+                  type="button"
+                  id="pickup-mv-play"
+                  aria-label="トワイライトのMusic Videoを再生"
+                  class="group relative w-full h-full block cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7FB8D6]"
+                  onclick="var p=document.getElementById('pickup-mv-player');p.innerHTML='<iframe src=&quot;https://www.youtube.com/embed/LtDeH9ELoOs?autoplay=1&amp;rel=0&quot; title=&quot;サカナグラシ - トワイライト Music Video&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&quot; allowfullscreen class=&quot;w-full h-full border-0&quot;></iframe>';"
+                >
+                  <img
+                    src="https://i.ytimg.com/vi/LtDeH9ELoOs/maxresdefault.jpg"
+                    onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/LtDeH9ELoOs/hqdefault.jpg';"
+                    alt="サカナグラシ - トワイライト Music Video サムネイル"
+                    loading="lazy"
+                    class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-300"
+                  />
+                  <span class="absolute inset-0 bg-[#102030]/25 group-hover:bg-[#102030]/10 transition-colors"></span>
+                  <span class="absolute inset-0 flex items-center justify-center">
+                    <span class="w-16 h-12 sm:w-20 sm:h-14 bg-[#B83A3A]/95 group-hover:bg-[#D93F3F] group-hover:scale-105 transition-all flex items-center justify-center shadow-xl border border-[#F4F1EA]/40">
+                      <svg viewBox="0 0 24 24" class="w-7 h-7 sm:w-8 sm:h-8 text-[#F4F1EA] ml-0.5" fill="currentColor" aria-hidden="true">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="absolute bottom-2.5 left-3 px-2 py-0.5 bg-[#102030]/80 text-[#F4F1EA] text-[10px] font-mono tracking-[0.08em]">
+                    TAP TO PLAY
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div class="md:col-span-4 flex flex-col gap-3">
+              <p class="text-xs sm:text-sm text-[#F4F1EA]/85 leading-relaxed">
+                2027年春リリース予定の『Short! Short! Short!』に収録予定の1曲。YouTubeでMVを公開中です。
+              </p>
+              <a href="https://www.youtube.com/watch?v=LtDeH9ELoOs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 bg-[#B83A3A] text-[#F4F1EA] text-xs font-black tracking-[0.12em] hover:bg-[#9E2F2F] transition-colors">
+                YouTube で開く ↗
+              </a>
+              <a href="#songs" class="inline-flex items-center justify-center gap-2 w-full py-2 border border-[#F4F1EA]/35 text-[#F4F1EA]/90 text-xs font-bold tracking-[0.08em] hover:bg-[#F4F1EA]/10 transition-colors">
+                歌詞を見る ↓
+              </a>
             </div>
           </div>
         </div>
@@ -383,9 +451,14 @@
                   </ol>
                 </div>
               </div>
-              <a href="https://linkco.re/D6RetZuG" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2.5 bg-[#F4F1EA] text-[#193149] text-xs font-black tracking-[0.12em] hover:bg-white transition-colors">
-                LinkCore で聴く（各サブスク） ↗
-              </a>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <a href="https://linkco.re/D6RetZuG" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 bg-[#F4F1EA] text-[#193149] text-xs font-black tracking-[0.1em] hover:bg-white transition-colors">
+                  LinkCore で聴く ↗
+                </a>
+                <a href="https://www.youtube.com/watch?v=6-Bl-8Cdkfw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 bg-[#B83A3A] text-[#F4F1EA] text-xs font-black tracking-[0.1em] hover:bg-[#9E2F2F] transition-colors">
+                  月の砂 MV (YouTube) ↗
+                </a>
+              </div>
             </article>
           </div>
         </div>
@@ -741,6 +814,7 @@
       natsuWaKirai: "https://linkco.re/D6RetZuG",
       tunecore: "https://www.tunecore.co.jp/artists/Sakanagurashi?lang=ja",
       youtube: "https://www.youtube.com/channel/UCvNBIUoVyzuBs5cD1V88HMA",
+      tsukiNoSunaMv: "https://www.youtube.com/watch?v=6-Bl-8Cdkfw",
       twilightMv: "https://www.youtube.com/watch?v=LtDeH9ELoOs",
       rokutouseiMv: "https://www.youtube.com/watch?v=XZThsATwUA4",
       eggs: "https://eggs.mu/artist/36_8band",
@@ -968,10 +1042,11 @@ Where is my mind?
         id: "tsuki-no-suna",
         title: "月の砂",
         tags: ["listen", "lyrics"],
-        release: "『夏はきらい、暑いから』(2022.12.25) M2",
+        release: "『夏はきらい、暑いから』(2022.12.25) M2 · MV 公開中",
         duration: "",
-        note: "『夏はきらい、暑いから』収録。",
+        note: "『夏はきらい、暑いから』収録。YouTubeでMVが公開されています。",
         links: [
+          { label: "YouTube MV", url: LINKS.tsukiNoSunaMv, style: "red" },
           { label: "LinkCore（各サブスク）", url: LINKS.natsuWaKirai, style: "navy" }
         ],
         lyrics: `今日は誰にも会いたくない
@@ -1003,7 +1078,7 @@ Where is my mind?
         id: "twilight",
         title: "トワイライト",
         tags: ["listen", "lyrics"],
-        release: "YouTube 公開中",
+        release: "『Short! Short! Short!』収録予定 · YouTube MV 公開中",
         duration: "",
         note: "YouTubeで動画が見られます。",
         links: [
@@ -1091,7 +1166,7 @@ Where is my mind?
         id: "kyoumo-dokokade",
         title: "今日もどこかで",
         tags: ["lyrics"],
-        release: "ライブ演奏曲（未リリース）",
+        release: "『Short! Short! Short!』収録予定",
         duration: "約1分09秒",
         note: "「沖合のキリン」は、海の上に浮かんでキリンに見えた黄色いブイのこと。",
         links: [],
@@ -1111,7 +1186,7 @@ Where is my mind?
         id: "genkide",
         title: "元気で",
         tags: ["lyrics"],
-        release: "2027.02 レコーディング予定",
+        release: "『Short! Short! Short!』収録予定 · 2027.02 レコーディング",
         duration: "",
         note: "NUMBER GIRL「IGGY POP FAN CLUB」系のリフからできた曲。",
         links: [],
