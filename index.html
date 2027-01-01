@@ -264,7 +264,7 @@
     </section>
 
     <!-- LIVE Section -->
-    <section id="live" class="bg-paper">
+    <section id="live" class="bg-paper scroll-mt-16">
       <!-- Monochrome navy-tinted live photo banner -->
       <div class="relative overflow-hidden bg-[#0E1F30] text-[#F4F1EA] border-b-[1.5px] border-[#11161D]">
         <img
@@ -298,7 +298,7 @@
     </section>
 
     <!-- RELEASE Section -->
-    <section id="release" class="py-20 md:py-24 bg-navy text-[#F4F1EA] relative overflow-hidden">
+    <section id="release" class="py-20 md:py-24 bg-navy text-[#F4F1EA] relative overflow-hidden scroll-mt-16">
       <div class="max-w-5xl mx-auto px-5">
         <div class="mb-10">
           <p class="text-[11px] font-black tracking-[0.24em] text-[#F4F1EA]/60 mb-1">02 / DISCOGRAPHY</p>
@@ -484,7 +484,7 @@
     </section>
 
     <!-- SONGS & LYRICS Section -->
-    <section id="songs" class="py-20 md:py-24 bg-paper">
+    <section id="songs" class="py-20 md:py-24 bg-paper scroll-mt-16">
       <div class="max-w-5xl mx-auto px-5">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-6">
           <div>
@@ -530,7 +530,7 @@
     </section>
 
     <!-- BAND / PROFILE & GEAR Section -->
-    <section id="band" class="py-20 md:py-24 bg-paper-dark border-t border-dashed border-[#11161D]/30">
+    <section id="band" class="py-20 md:py-24 bg-paper-dark border-t border-dashed border-[#11161D]/30 scroll-mt-16">
       <div class="max-w-5xl mx-auto px-5">
         <div class="mb-10">
           <p class="text-[11px] font-black tracking-[0.24em] text-[#3B82A6] mb-1">04 / PROFILE</p>
@@ -637,9 +637,9 @@
     </section>
 
     <!-- RECRUIT Section -->
-    <section id="recruit" class="py-20 md:py-24 bg-[#11161D] text-[#F4F1EA]">
+    <section id="recruit" class="py-20 md:py-24 bg-[#11161D] text-[#F4F1EA] scroll-mt-16">
       <div class="max-w-5xl mx-auto px-5">
-        <div class="border-[1.5px] border-[#F4F1EA]/30 bg-[#193149] p-7 sm:p-10 md:p-12">
+        <div class="border-[1.5px] border-[#F4F1EA]/30 bg-[#193149] p-5 sm:p-10 md:p-12">
           <div class="flex flex-wrap items-center gap-3 mb-4">
             <span class="px-2.5 py-1 bg-[#B83A3A] text-white text-[11px] font-black tracking-[0.16em]">WANTED</span>
             <span class="text-xs font-bold tracking-[0.18em] text-[#F4F1EA]/70">05 / MEMBER RECRUIT</span>
@@ -667,14 +667,14 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-3">
-            <a href="https://x.com/sakanagurashi" target="_blank" rel="noopener noreferrer" class="px-5 py-3 bg-[#F4F1EA] text-[#193149] font-black text-xs tracking-[0.14em] hover:bg-white transition-colors">
+          <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+            <a href="https://x.com/sakanagurashi" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-4 sm:px-5 py-3 bg-[#F4F1EA] text-[#193149] font-black text-xs tracking-[0.1em] sm:tracking-[0.14em] hover:bg-white transition-colors">
               X（@sakanagurashi）でDMする
             </a>
-            <button type="button" id="copy-recruit-btn" class="btn-outline-light px-5 py-3 font-bold text-xs tracking-[0.12em]">
+            <button type="button" id="copy-recruit-btn" class="btn-outline-light w-full sm:w-auto text-center px-4 sm:px-5 py-3 font-bold text-xs tracking-[0.12em]">
               応募テンプレートをコピー
             </button>
-            <a href="mailto:36.8band@gmail.com?subject=%E3%82%B5%E3%82%AB%E3%83%8A%E3%82%B0%E3%83%A9%E3%82%B7%20%E3%83%89%E3%83%A9%E3%83%A0%E5%8B%9F%E9%9B%86%E3%81%AE%E4%BB%B6" class="btn-outline-light px-5 py-3 font-bold text-xs tracking-[0.12em]">
+            <a href="mailto:36.8band@gmail.com?subject=%E3%82%B5%E3%82%AB%E3%83%8A%E3%82%B0%E3%83%A9%E3%82%B7%20%E3%83%89%E3%83%A9%E3%83%A0%E5%8B%9F%E9%9B%86%E3%81%AE%E4%BB%B6" class="btn-outline-light w-full sm:w-auto text-center px-4 sm:px-5 py-3 font-bold text-xs tracking-[0.12em]">
               メールを送る
             </a>
           </div>
@@ -683,7 +683,7 @@
     </section>
 
     <!-- CONTACT & FOOTER -->
-    <footer id="contact" class="bg-paper border-t-[1.5px] border-[#11161D] py-16">
+    <footer id="contact" class="bg-paper border-t-[1.5px] border-[#11161D] py-16 scroll-mt-16">
       <div class="max-w-5xl mx-auto px-5">
         <div class="grid sm:grid-cols-2 gap-8 items-start mb-12">
           <div>
@@ -733,21 +733,26 @@
 
   <!-- Song / Lyrics Modal -->
   <div id="song-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102030]/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="song-modal-title">
-    <div class="modal-panel w-full max-w-lg max-h-[85vh] overflow-y-auto bg-[#F4F1EA] border-2 border-[#11161D] shadow-2xl p-6 sm:p-8 relative">
-      <button type="button" id="song-modal-close" aria-label="閉じる" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center border border-[#11161D] hover:bg-[#11161D] hover:text-[#F4F1EA] transition-colors text-lg leading-none">
-        ×
-      </button>
+    <div class="modal-panel w-full max-w-lg max-h-[85vh] overflow-y-auto bg-[#F4F1EA] border-2 border-[#11161D] shadow-2xl p-5 sm:p-8 relative">
+      <div class="flex items-center justify-between gap-3 mb-2">
+        <p class="text-[10px] font-black tracking-[0.2em] text-[#3B82A6]">TRACK INFO</p>
+        <button type="button" id="song-modal-close" aria-label="閉じる" class="w-8 h-8 shrink-0 flex items-center justify-center border border-[#11161D] hover:bg-[#11161D] hover:text-[#F4F1EA] transition-colors text-lg leading-none">
+          ×
+        </button>
+      </div>
       <div id="song-modal-content"></div>
     </div>
   </div>
 
   <!-- Ticket Reservation Modal (Formspree) -->
   <div id="reserve-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102030]/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="reserve-modal-title">
-    <div class="modal-panel w-full max-w-md max-h-[90vh] overflow-y-auto bg-[#F4F1EA] border-2 border-[#11161D] shadow-2xl p-6 sm:p-7 relative">
-      <button type="button" id="reserve-modal-close" aria-label="閉じる" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center border border-[#11161D] hover:bg-[#11161D] hover:text-[#F4F1EA] transition-colors text-lg leading-none">
-        ×
-      </button>
-      <p class="text-[10px] font-black tracking-[0.2em] text-[#3B82A6] mb-1">TICKET RESERVATION</p>
+    <div class="modal-panel w-full max-w-md max-h-[90vh] overflow-y-auto bg-[#F4F1EA] border-2 border-[#11161D] shadow-2xl p-5 sm:p-7 relative">
+      <div class="flex items-center justify-between gap-3 mb-1">
+        <p class="text-[10px] font-black tracking-[0.2em] text-[#3B82A6]">TICKET RESERVATION</p>
+        <button type="button" id="reserve-modal-close" aria-label="閉じる" class="w-8 h-8 shrink-0 flex items-center justify-center border border-[#11161D] hover:bg-[#11161D] hover:text-[#F4F1EA] transition-colors text-lg leading-none">
+          ×
+        </button>
+      </div>
       <h3 id="reserve-modal-title" class="text-xl font-black mb-1">取り置き予約</h3>
       <p id="reserve-show-info" class="text-xs text-[#11161D]/75 mb-5"></p>
 
@@ -757,12 +762,12 @@
 
         <div>
           <label for="reserve-name" class="block text-xs font-bold mb-1">お名前（カタカナ・ニックネーム可）<span class="text-[#B83A3A] ml-0.5">*</span></label>
-          <input id="reserve-name" name="お名前" type="text" required placeholder="例：サカナ タロウ" class="w-full px-3 py-2.5 text-sm border-[1.5px] border-[#11161D] bg-white focus:outline-none focus:ring-2 focus:ring-[#3B82A6]" />
+          <input id="reserve-name" name="お名前" type="text" required placeholder="例：サカナ タロウ" class="w-full px-3 py-2.5 text-base sm:text-sm border-[1.5px] border-[#11161D] bg-white focus:outline-none focus:ring-2 focus:ring-[#3B82A6]" />
         </div>
 
         <div>
           <label for="reserve-count" class="block text-xs font-bold mb-1">枚数<span class="text-[#B83A3A] ml-0.5">*</span></label>
-          <select id="reserve-count" name="枚数" class="w-full px-3 py-2.5 text-sm border-[1.5px] border-[#11161D] bg-white focus:outline-none focus:ring-2 focus:ring-[#3B82A6]">
+          <select id="reserve-count" name="枚数" class="w-full px-3 py-2.5 text-base sm:text-sm border-[1.5px] border-[#11161D] bg-white focus:outline-none focus:ring-2 focus:ring-[#3B82A6]">
             <option value="1枚">1枚</option>
             <option value="2枚">2枚</option>
             <option value="3枚">3枚</option>
@@ -773,12 +778,12 @@
 
         <div>
           <label for="reserve-email" class="block text-xs font-bold mb-1">メールアドレス（任意）</label>
-          <input id="reserve-email" name="email" type="email" placeholder="example@gmail.com" class="w-full px-3 py-2.5 text-sm border-[1.5px] border-[#11161D] bg-white focus:outline-none focus:ring-2 focus:ring-[#3B82A6]" />
+          <input id="reserve-email" name="email" type="email" placeholder="example@gmail.com" class="w-full px-3 py-2.5 text-base sm:text-sm border-[1.5px] border-[#11161D] bg-white focus:outline-none focus:ring-2 focus:ring-[#3B82A6]" />
         </div>
 
         <div>
           <label for="reserve-note" class="block text-xs font-bold mb-1">メモ・備考（任意）</label>
-          <textarea id="reserve-note" name="備考" rows="2" placeholder="遅れて入ります、などあれば" class="w-full px-3 py-2 text-sm border-[1.5px] border-[#11161D] bg-white focus:outline-none focus:ring-2 focus:ring-[#3B82A6]"></textarea>
+          <textarea id="reserve-note" name="備考" rows="2" placeholder="遅れて入ります、などあれば" class="w-full px-3 py-2 text-base sm:text-sm border-[1.5px] border-[#11161D] bg-white focus:outline-none focus:ring-2 focus:ring-[#3B82A6]"></textarea>
         </div>
 
         <p id="reserve-error" class="hidden text-xs font-bold text-[#B83A3A] bg-[#B83A3A]/10 border border-[#B83A3A]/40 p-2.5"></p>
@@ -1458,8 +1463,7 @@ Where is my mind?
         `;
 
       content.innerHTML = `
-        <p class="text-[10px] font-black tracking-[0.2em] text-[#3B82A6] mb-1">TRACK INFO</p>
-        <h3 id="song-modal-title" class="text-2xl font-black mb-1.5 pr-8">${song.title}</h3>
+        <h3 id="song-modal-title" class="text-lg sm:text-2xl font-black mb-1.5 leading-snug">${song.title}</h3>
         <p class="text-xs font-bold text-[#193149] mb-2">作詞・作曲：神原一輝</p>
         <div class="flex flex-wrap gap-2 text-xs text-[#11161D]/75 mb-3">
           <span>${song.release}</span>
